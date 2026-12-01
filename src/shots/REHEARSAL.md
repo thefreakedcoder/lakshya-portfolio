@@ -9,3 +9,13 @@ Review: no separate fresh-eye reviewer run.
 Assumptions: slot ~640 wide (wide design) and below 600 the compact design; page ground transparent; Geist loaded by the page (falls back to system-ui otherwise).
 Unresolved: none known.
 Not checked: dark loops and --states sheets, live frame pacing on real device, behaviour inside the real portfolio page, fresh-eye review.
+
+# Rehearsal: Logistics hero (logistics/)
+Gold: subscriptions (a satellite's action flies a chip into a new row, the metric rolls after, a second scene is the reset), on the site's mono look from the Planner and WorshipSync shots. Changed: the product (WhatsApp NDR bot feeding an ops queue), couriers as the two scenes (the unified API), a Thread from the kit for the chat, touch cursor for the customer's tap, mono tokens with WhatsApp's own sent-bubble green as the only color.
+Beats: customer taps Tomorrow, reply bubble sends and the older message scrolls out, "Reattempt tomorrow" buds off and flies into a new top row, NDR rate rolls 8.4 to 8.3; hold; the courier switch to Shipyaari is the visible cause of the reset, Confirm, "Address confirmed" lands, 6.9 to 6.8; switch back. Loop about 14s.
+Poster: Shadowfax scene resolved (reply sent, row landed, 8.3%).
+Captured: loop with --gate at 1280 (slot 597, wide design) and 390 (compact), dark loop with --gate, reduced-motion poster, the second chip's landing at 50ms (lands on its pill within 1px).
+Gate: `rehearsal passed` at 1280, 390 and dark.
+Film lines left as intended: "near aligned" between the chat header and bubble text (bubble text is inset by its own fill); "vanishes with no exit" on the Fly and "appears with no entrance" on the pill (the handoff from flyer to pill in one frame, landing measured to match); "settle snap" on the hidden scene while it resets out of sight; compact "hard edge" on a filler bar under the window foot.
+Assumptions: hero slot is 7fr of the 1120 container (597 wide); compact below 520.
+Not checked: a fresh-eye review, live frame pacing on a real device, tablet width (about 860 to 1000, compact design scaled up), the compact empty corner right of the chat card.

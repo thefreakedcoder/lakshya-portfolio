@@ -57,7 +57,7 @@ export function PlannerShot({ theme = 'light' }: { theme?: 'light' | 'dark' }) {
     <Stage<S>
       width={640}
       height={400}
-      compact={{ below: 600, width: 358, height: 340 }}
+      compact={{ below: 520, width: 358, height: 340 }}
       initial={initial}
       poster={poster}
       script={script}

@@ -19,6 +19,7 @@ export const profile = {
   summary: 'Software engineer building backend systems for healthcare, fintech and logistics. 7+ years.',
   current: { role: 'Technical Lead', company: 'Health Arc', location: 'Noida, India' },
   email: 'lakshya.sinha.in@gmail.com',
+  phone: { display: '+91 96257 94351', href: 'tel:+919625794351' },
   socials: [
     { label: 'LinkedIn', href: 'https://www.linkedin.com/in/lakshya-sinha-b4301a56' },
     { label: 'GitHub', href: 'https://github.com/thefreakedcoder' },
