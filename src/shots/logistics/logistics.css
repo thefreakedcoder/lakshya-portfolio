@@ -1,0 +1,329 @@
+/* Site look: near-monochrome, Geist, the page is the ground (as the Planner
+   and WorshipSync shots). The one color is WhatsApp's own sent bubble. */
+.lx {
+  & .ss-stage {
+    --ss-font: 'Geist', system-ui, -apple-system, sans-serif;
+    --ss-mono: 'Geist Mono', ui-monospace, monospace;
+    --ss-canvas: #f3f3f1;
+    --ss-surface: #fbfbfa;
+    --ss-chrome: #f3f3f1;
+    --ss-raised: #fbfbfa;
+    --ss-well: transparent;
+    --ss-line: #e7e7e4;
+    --ss-line-faint: #eeeeec;
+    --ss-fill: #ebebe8;
+    --ss-text-strong: #0b0b0c;
+    --ss-text: #6b6b70;
+    --ss-text-faint: #9a9aa0;
+    --ss-icon: #6b6b70;
+    --ss-icon-faint: #c9c9cc;
+    --ss-accent: #0b0b0c;
+    --ss-accent-soft: rgba(11, 11, 12, 0.06);
+    --ss-shadow-window: 0 0 0 1px #e7e7e4, 0 8px 20px -12px rgba(11, 11, 12, 0.16);
+    --ss-shadow-hero: 0 0 0 1px #e1e1de, 0 10px 24px -14px rgba(11, 11, 12, 0.2);
+    --ss-shadow-satellite: 0 0 0 1px #dcdcd9, 0 12px 24px -12px rgba(11, 11, 12, 0.28);
+    --lx-pill-bg: #ebebe8;
+    --lx-me: #d9fdd3;
+    --lx-me-text: #111b21;
+    --lx-them: #f0f0ee;
+    --lx-arrive: cubic-bezier(0.25, 0.8, 0.25, 1);
+    --lx-travel: cubic-bezier(0.45, 0, 0.1, 1);
+    --gutter: 28px;
+    overflow: hidden;
+    background: transparent;
+    font: 12px/1.4 var(--ss-font);
+    color: var(--ss-text-strong);
+  }
+
+  & .ss-stage[data-theme='dark'] {
+    --ss-canvas: #0a0a0b;
+    --ss-surface: #121214;
+    --ss-chrome: #0f0f11;
+    --ss-raised: #1a1a1d;
+    --ss-line: #222225;
+    --ss-line-faint: #19191b;
+    --ss-fill: #26262a;
+    --ss-text-strong: #ededee;
+    --ss-text: #8a8a90;
+    --ss-text-faint: #5f5f65;
+    --ss-icon: #8a8a90;
+    --ss-icon-faint: #3a3a3f;
+    --ss-accent: #ededee;
+    --ss-accent-soft: rgba(237, 237, 238, 0.08);
+    --ss-shadow-window: 0 0 0 1px #222225, 0 8px 20px -12px rgba(0, 0, 0, 0.8);
+    --ss-shadow-hero: 0 0 0 1px #2a2a2e, 0 10px 24px -14px rgba(0, 0, 0, 0.9);
+    --ss-shadow-satellite: 0 0 0 1px #34343a, 0 12px 24px -12px rgba(0, 0, 0, 0.9);
+    --lx-pill-bg: #26262a;
+    --lx-me: #005c4b;
+    --lx-me-text: #e9edef;
+    --lx-them: #202024;
+  }
+
+  .lx-strong { font-weight: 600; }
+  .lx-muted { color: var(--ss-text); }
+
+  /* ---- The ops dashboard: corner bleed, off the right and bottom ---- */
+
+  .lx-window {
+    position: absolute;
+    top: var(--gutter);
+    left: 200px;
+    width: 480px;
+    height: 420px;
+    box-shadow: var(--ss-shadow-hero);
+  }
+
+  .lx-body {
+    display: flex;
+    background: var(--ss-surface);
+  }
+
+  .lx-rail {
+    display: flex;
+    flex-direction: column;
+    flex: none;
+    align-items: center;
+    gap: 14px;
+    width: 56px;
+    padding-top: 18px;
+    border-right: 1px solid var(--ss-line);
+    background: var(--ss-canvas);
+  }
+
+  .lx-main {
+    flex: 1;
+    min-width: 0;
+    /* The window runs 40px past the stage: content stops a gutter short of
+       what is visible */
+    padding: 16px calc(20px + 40px) 0 20px;
+  }
+
+  .lx-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+
+  .lx-title {
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  .lx-seg {
+    flex: none;
+    font-size: 11.5px;
+  }
+
+  .lx-scenes {
+    display: grid;
+  }
+
+  /* Two couriers on one queue, stacked: the switch is a crossfade under the
+     header, which stays put */
+  .lx-scene {
+    grid-area: 1 / 1;
+    min-width: 0;
+    opacity: 0;
+    transition: opacity 0.45s ease 0.1s;
+  }
+
+  .lx-scene[data-on] {
+    opacity: 1;
+    transition: opacity 0.45s ease;
+  }
+
+  .lx-metric {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 10px;
+    padding: 12px 14px;
+    border: 1px solid var(--ss-line);
+    border-radius: 10px;
+  }
+
+  .lx-metric__text {
+    display: grid;
+    justify-items: start;
+    gap: 2px;
+    line-height: 1.3;
+  }
+
+  .lx-metric__line {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .lx-rate {
+    line-height: 1.15;
+    font-size: 26px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .lx-chart {
+    flex: none;
+  }
+
+  /* ---- The queue: newest on top ---- */
+
+  .lx-row {
+    display: grid;
+    grid-template-columns: 52px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 12px;
+    height: 40px;
+    padding: 0 2px;
+    border-bottom: 1px solid var(--ss-line);
+    will-change: transform;
+  }
+
+  .lx-id {
+    font-family: var(--ss-mono);
+    font-size: 11.5px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .lx-what {
+    display: flex;
+    min-width: 0;
+  }
+
+  /* The row's words arrive with the chip; the pill is the chip itself */
+  .lx-row > :not(.lx-pill) {
+    opacity: 0;
+    transition: opacity 0.2s ease;
+  }
+
+  .lx-row[data-landed] > :not(.lx-pill) {
+    opacity: 1;
+    transition: opacity 0.45s ease 0.05s;
+  }
+
+  .lx-row--old > * { opacity: 1 !important; }
+
+  .lx-pill {
+    justify-self: end;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: var(--lx-pill-bg);
+    color: var(--ss-text-strong);
+    font-size: 11.5px;
+    font-weight: 500;
+    white-space: nowrap;
+    visibility: hidden;
+  }
+
+  .lx-row[data-landed] > .lx-pill { visibility: visible; }
+
+  /* In flight it lifts off as a raised chip, then lowers into the row's pill
+     over the last of its flight so the handover is invisible */
+  .lx-pill--chip {
+    display: inline-block;
+    visibility: visible;
+    background: var(--ss-surface);
+    box-shadow: 0 0 0 1px var(--ss-line), 0 6px 16px -4px rgba(11, 11, 12, 0.28);
+  }
+
+  .ss-fly[data-go] .lx-pill--chip {
+    background: var(--lx-pill-bg);
+    box-shadow: 0 0 0 1px transparent, 0 0 0 -4px transparent;
+    transition: background-color 0.35s ease 0.5s, box-shadow 0.35s ease 0.5s;
+  }
+
+  /* ---- The WhatsApp chat: straddles the window's rail ---- */
+
+  .lx-chat {
+    position: absolute;
+    top: 112px;
+    left: var(--gutter);
+    display: grid;
+    gap: 10px;
+    width: 228px;
+    padding: 14px;
+    border-radius: 14px;
+    background: var(--ss-surface);
+    box-shadow: var(--ss-shadow-satellite);
+    opacity: 0;
+    transform: translateX(-14px);
+    will-change: transform;
+    transition: opacity 0.22s ease, transform 0.4s var(--lx-travel);
+  }
+
+  .lx-chat[data-in] {
+    opacity: 1;
+    transform: none;
+    transition: opacity 0.6s ease 0.28s, transform 0.9s var(--lx-arrive) 0.28s;
+  }
+
+  .lx-chat__head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 12.5px;
+  }
+
+  .lx-chat__head .lx-muted {
+    font-family: var(--ss-mono);
+    font-size: 11px;
+  }
+
+  .lx-thread {
+    --ss-thread-size: 12.5px;
+    --ss-me: var(--lx-me);
+    --ss-me-text: var(--lx-me-text);
+    --ss-them: var(--lx-them);
+    --ss-them-text: var(--ss-text-strong);
+    height: 75px;
+    /* Room for the bubbles' tails inside the clip */
+    margin: 0 -6px;
+    padding: 0 6px;
+    overflow: hidden;
+    /* Older messages scroll up under the header and fade there */
+    mask-image: linear-gradient(to bottom, transparent, #000 18px);
+  }
+
+  .lx-replies {
+    display: flex;
+    gap: 8px;
+  }
+
+  /* ---- Compact (below 520): the queue on top, the chat over its filler
+     rows at the bottom, so the chip flies up into the list ---- */
+
+  & .ss-stage[data-layout='compact'] {
+    --gutter: 16px;
+
+    /* Bled off the right only: what shows stays wider than tall, and the
+       chat straddles its foot over the filler rows */
+    & .lx-window {
+      left: 16px;
+      width: 372px;
+      height: 330px;
+    }
+
+    & .lx-rail { display: none; }
+
+    & .lx-main {
+      padding: 14px calc(16px + 30px) 0 16px;
+    }
+
+    & .lx-head { margin-bottom: 12px; }
+    & .lx-title { font-size: 14px; }
+
+    & .lx-rate { font-size: 22px; }
+
+    & .lx-chat {
+      top: auto;
+      bottom: var(--gutter);
+      width: 228px;
+    }
+  }
+}
